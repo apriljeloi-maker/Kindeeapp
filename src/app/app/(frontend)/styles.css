@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Single Day:Regular';
+  src: url('https://static.figma.com/font/SingleDay-Regular_1') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-hand: 'Single Day:Regular', 'Noto Sans Thai', 'Noto Sans SC', cursive;
+  --font-sans: 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
+  --color-leaf: #126f3d;
+  --color-pine: #104c32;
+  --color-sage: #539471;
+  --color-sun: #ffe793;
+  --color-cream: #fff7c7;
+  --color-paper: #fffdf0;
+}
+
+@layer base {
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :where(a, button, input, select, textarea, summary, [role='button']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
